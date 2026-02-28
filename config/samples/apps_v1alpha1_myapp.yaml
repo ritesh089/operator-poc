@@ -1,0 +1,28 @@
+apiVersion: apps.myapp.io/v1alpha1
+kind: MyApp
+metadata:
+  name: sample-app
+spec:
+  image: myapp-placeholder:latest
+  replicas: 2
+  port: 8080
+  nats:
+    host: nats.default.svc.cluster.local
+    port: 4222
+  redis:
+    host: redis-master.default.svc.cluster.local
+    port: 6379
+  appConfig:
+    logLevel: debug
+    featureFlags:
+      - FEATURE_X
+      - FEATURE_Y
+    settings:
+      timeout: "30s"
+      maxRetries: "3"
+  env:
+    ENVIRONMENT: staging
+    CUSTOM_GREETING: "Hello from MyApp operator!"
+  service:
+    type: ClusterIP
+    port: 80
